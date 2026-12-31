@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>General Complaint</label>
+    <protected>false</protected>
+    <values><field>Queue__c</field><value xsi:type="xsd:string">CMS_Complaints</value></values>
+    <values><field>Default_Priority__c</field><value xsi:type="xsd:string">High</value></values>
+    <values><field>First_Response_Hours__c</field><value xsi:type="xsd:double">24</value></values>
+    <values><field>Resolution_Hours__c</field><value xsi:type="xsd:double">360</value></values>
+    <values><field>Description__c</field><value xsi:type="xsd:string">Dissatisfaction with our service or staff that fits no other category, for example rude treatment or repeated failures to call back.</value></values>
+    <values><field>Sort_Order__c</field><value xsi:type="xsd:double">100</value></values>
+</CustomMetadata>

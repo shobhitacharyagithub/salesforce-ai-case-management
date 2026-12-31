@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CMS_SMS_Opt_Out__c</fullName>
+    <label>SMS Opt-Out (Cases)</label>
+    <type>Checkbox</type>
+    <defaultValue>false</defaultValue><inlineHelpText>Set when the customer asked us in a case to stop texting them. Do not send texts to this contact.</inlineHelpText>
+</CustomField>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CMS_Routing_Note__c</fullName>
+    <label>Routing Note</label>
+    <type>LongTextArea</type>
+    <length>32768</length><visibleLines>2</visibleLines><inlineHelpText>Why the case went to its queue and got its priority (written by the routing rules).</inlineHelpText>
+</CustomField>

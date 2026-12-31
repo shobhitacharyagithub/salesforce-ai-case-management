@@ -1,0 +1,33 @@
+<template>
+    <lightning-card title="Possible duplicates" icon-name="utility:copy">
+        <div class="slds-p-horizontal_small">
+            <template lwc:if={confirmed}><p class="slds-m-bottom_x-small">This case was closed as a duplicate.</p></template>
+            <template lwc:if={dismissed}><p class="slds-m-bottom_x-small muted">An agent marked this case as not a duplicate.</p></template>
+            <template lwc:if={hasMatches}>
+                <template for:each={matches} for:item="m">
+                    <div key={m.caseId} class="match">
+                        <div class="top">
+                            <span class={m.scoreClass}>{m.score}</span>
+                            <a data-id={m.caseId} onclick={open}>{m.caseNumber}</a>
+                            <span class="muted">&nbsp;{m.status} · {m.created}</span>
+                            <template lwc:if={m.suggested}><span class="chip">Suggested</span></template>
+                        </div>
+                        <div class="subject">{m.subject}</div>
+                        <div class="muted small">{m.reasonText}</div>
+                        <template lwc:if={showActions}>
+                            <div class="slds-m-top_xx-small">
+                                <lightning-button label="Duplicate of this" data-id={m.caseId} onclick={onConfirm} disabled={busy} size="small"></lightning-button>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+                <template lwc:if={showActions}>
+                    <lightning-button variant="base" label="Not a duplicate" onclick={onDismiss} disabled={busy}></lightning-button>
+                </template>
+            </template>
+            <template lwc:else>
+                <p class="muted small">No earlier case from this customer in the look-back period.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

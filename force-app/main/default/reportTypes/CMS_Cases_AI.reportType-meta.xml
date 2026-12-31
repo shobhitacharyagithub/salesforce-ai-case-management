@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Case</baseObject>
+    <category>cases</category>
+    <deployed>true</deployed>
+    <description>Every AI answer on a case and what the agent did with it</description>
+    <join><outerJoin>false</outerJoin><relationship>CMS_AI_Decisions__r</relationship></join>
+    <label>CMS Cases with AI Decisions</label>
+    <sections>
+        <columns><checkedByDefault>false</checkedByDefault><field>CaseNumber</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Subject</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Status</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_Category__c</field><table>Case</table></columns>
+        <masterLabel>Case</masterLabel>
+    </sections>
+    <sections>
+        <columns><checkedByDefault>false</checkedByDefault><field>Name</field><table>Case.CMS_AI_Decisions__r</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Job__c</field><table>Case.CMS_AI_Decisions__r</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Item__c</field><table>Case.CMS_AI_Decisions__r</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Provider__c</field><table>Case.CMS_AI_Decisions__r</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Model__c</field><table>Case.CMS_AI_Decisions__r</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>AI_Value__c</field><table>Case.CMS_AI_Decisions__r</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Confidence__c</field><table>Case.CMS_AI_Decisions__r</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Agent_Action__c</field><table>Case.CMS_AI_Decisions__r</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Final_Value__c</field><table>Case.CMS_AI_Decisions__r</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Override_Reason__c</field><table>Case.CMS_AI_Decisions__r</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Run_On__c</field><table>Case.CMS_AI_Decisions__r</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Input_Tokens__c</field><table>Case.CMS_AI_Decisions__r</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Output_Tokens__c</field><table>Case.CMS_AI_Decisions__r</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Cost_USD__c</field><table>Case.CMS_AI_Decisions__r</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Overridden__c</field><table>Case.CMS_AI_Decisions__r</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Reviewed__c</field><table>Case.CMS_AI_Decisions__r</table></columns>
+        <masterLabel>AI Decisions</masterLabel>
+    </sections>
+</ReportType>

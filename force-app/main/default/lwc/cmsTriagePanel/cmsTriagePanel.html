@@ -1,0 +1,124 @@
+<template>
+    <lightning-card title="AI Triage" icon-name="utility:einstein">
+        <div slot="actions">
+            <template lwc:if={hasPending}>
+                <lightning-button label={acceptLabel} variant="brand" onclick={onAcceptAll} disabled={busy} class="slds-m-right_x-small"></lightning-button>
+            </template>
+            <lightning-button-icon icon-name="utility:refresh" alternative-text="Run triage again" title="Run triage again" onclick={onRerun} disabled={busy}></lightning-button-icon>
+        </div>
+        <div class="slds-p-horizontal_small">
+            <template lwc:if={error}><p class="slds-text-color_error">{error}</p></template>
+            <template lwc:if={view}>
+                <div class="badges">
+                    <span class="badge">{rec.Status}</span>
+                    <span class="badge">Owner: {view.ownerName}</span>
+                    <template lwc:if={rec.IsEscalated}><span class="badge badge-red">Escalated</span></template>
+                    <template lwc:if={slaText}><span class={slaClass}>{slaText}</span></template>
+                </div>
+
+                <template lwc:if={running}>
+                    <div class="running">
+                        <lightning-spinner alternative-text="Triage running" size="small" variant="brand"></lightning-spinner>
+                        <span>The AI is reading the case. This usually takes 10 to 30 seconds.</span>
+                    </div>
+                </template>
+                <template lwc:if={failed}>
+                    <div class="slds-box slds-theme_warning slds-m-vertical_x-small">
+                        <p><b>Triage did not finish.</b> {rec.CMS_Triage_Error__c}</p>
+                        <p>Set the category and flags by hand, or click the refresh icon to try again.</p>
+                    </div>
+                </template>
+
+                <template lwc:if={activeFlags.length}>
+                    <div class="section-title">Flags</div>
+                    <template for:each={activeFlags} for:item="f">
+                        <div key={f.key} class={f.rowClass}>
+                            <div class="row">
+                                <lightning-icon icon-name={f.icon} size="x-small" variant="warning"></lightning-icon>
+                                <b class="slds-m-left_x-small">{f.label}</b>
+                                <template lwc:if={f.confidence}><span class="muted">&nbsp;· {f.confidence}</span></template>
+                                <template lwc:if={f.chip}><span class={f.chip.cls}>{f.chip.label}</span></template>
+                                <a class="change" data-item={f.item} onclick={startEdit}>Change</a>
+                            </div>
+                            <template lwc:if={f.showQuote}><p class="quote">"{f.quote}"</p></template>
+                            <template lwc:if={f.showReason}><p class="muted small">{f.reason}</p></template>
+                            <template lwc:if={f.editing}>
+                                <div class="edit">
+                                    <lightning-combobox label="Flag" options={editOptions} value={newValue} onchange={onValue}></lightning-combobox>
+                                    <lightning-textarea label="Reason" value={reason} onchange={onReason}></lightning-textarea>
+                                    <lightning-button label="Cancel" onclick={cancelEdit}></lightning-button>
+                                    <lightning-button label="Save" variant="brand" onclick={saveEdit} class="slds-m-left_x-small" disabled={busy}></lightning-button>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </template>
+
+                <template lwc:if={done}>
+                    <div class="section-title">Triage</div>
+                    <template for:each={items} for:item="i">
+                        <div key={i.item} class="item">
+                            <div class="row">
+                                <span class="label">{i.item}</span>
+                                <span class="value">{i.shown}</span>
+                                <template lwc:if={i.chip}><span class={i.chip.cls}>{i.chip.label}</span></template>
+                                <a class="change" data-item={i.item} onclick={startEdit}>Change</a>
+                            </div>
+                            <template lwc:if={i.isRisk}>
+                                <div class="risk-track"><div class={riskClass} style={riskStyle}></div></div>
+                            </template>
+                            <template lwc:if={i.evidence}><p class="muted small">{i.evidence}</p></template>
+                            <template lwc:if={i.editing}>
+                                <div class="edit">
+                                    <template lwc:if={editIsNumber}>
+                                        <lightning-input type="number" label="Escalation risk (0-100)" min="0" max="100" value={newValue} onchange={onValue}></lightning-input>
+                                    </template>
+                                    <template lwc:else>
+                                        <lightning-combobox label={i.item} options={editOptions} value={newValue} onchange={onValue}></lightning-combobox>
+                                    </template>
+                                    <lightning-textarea label="Reason" value={reason} onchange={onReason}></lightning-textarea>
+                                    <lightning-button label="Cancel" onclick={cancelEdit}></lightning-button>
+                                    <lightning-button label="Save" variant="brand" onclick={saveEdit} class="slds-m-left_x-small" disabled={busy}></lightning-button>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+
+                    <template lwc:if={view.asks.length}>
+                        <div class="section-title">What the customer asked for</div>
+                        <ul class="asks">
+                            <template for:each={view.asks} for:item="a"><li key={a}>{a}</li></template>
+                        </ul>
+                    </template>
+                    <template lwc:if={rec.CMS_Account_Reference__c}>
+                        <p class="small"><span class="label">Account reference</span> {rec.CMS_Account_Reference__c}</p>
+                    </template>
+
+                    <template lwc:if={otherFlags.length}>
+                        <div class="section-title">No sign of</div>
+                        <div class="small muted">
+                            {otherFlagText}
+                            <template for:each={otherFlags} for:item="f">
+                                <a key={f.key} class="change" data-item={f.item} onclick={startEdit}>Set {f.label}</a>
+                            </template>
+                        </div>
+                        <template lwc:if={editingOther}>
+                            <div class="edit">
+                                <lightning-combobox label={editingOther.label} options={editOptions} value={newValue} onchange={onValue}></lightning-combobox>
+                                <lightning-textarea label="Reason" value={reason} onchange={onReason}></lightning-textarea>
+                                <lightning-button label="Cancel" onclick={cancelEdit}></lightning-button>
+                                <lightning-button label="Save" variant="brand" onclick={saveEdit} class="slds-m-left_x-small" disabled={busy}></lightning-button>
+                            </div>
+                        </template>
+                    </template>
+
+                    <template lwc:if={rec.CMS_Routing_Note__c}>
+                        <div class="section-title">Routing</div>
+                        <p class="small pre">{rec.CMS_Routing_Note__c}</p>
+                    </template>
+                    <p class="small muted slds-m-top_x-small">{costText}</p>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

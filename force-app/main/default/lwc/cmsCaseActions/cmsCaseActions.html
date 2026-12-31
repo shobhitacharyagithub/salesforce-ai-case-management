@@ -1,0 +1,74 @@
+<template>
+    <div class="wrap slds-card">
+        <div class="stages">
+            <template for:each={stages} for:item="s"><span key={s.key} class={s.cls}>{s.label}</span></template>
+            <template lwc:if={statusNote}><span class="note">{statusNote}</span></template>
+        </div>
+        <div class="buttons">
+            <lightning-button label="Log a call" icon-name="utility:call" data-panel="call" onclick={open} disabled={busy}></lightning-button>
+            <template lwc:if={isOpen}>
+                <lightning-button label="Waiting on customer" onclick={waiting} disabled={busy}></lightning-button>
+                <lightning-button label="In progress" onclick={working} disabled={busy}></lightning-button>
+                <lightning-button label="Escalate" icon-name="utility:priority" data-panel="escalate" onclick={open} disabled={busy}></lightning-button>
+                <lightning-button label="Resolve" variant="brand" icon-name="utility:check" data-panel="resolve" onclick={open} disabled={busy}></lightning-button>
+            </template>
+            <template lwc:if={isDone}>
+                <lightning-button label="Reopen" onclick={onReopen} disabled={busy}></lightning-button>
+            </template>
+        </div>
+
+        <template lwc:if={showCall}>
+            <div class="panel">
+                <lightning-radio-group label="Call" options={directionOptions} value={direction} onchange={onDirection} type="button"></lightning-radio-group>
+                <lightning-textarea label="What was said" value={notes} onchange={onNotes}></lightning-textarea>
+                <p class="small muted">The notes are added to the conversation and the AI triage runs again (new flags may appear).</p>
+                <lightning-button label="Cancel" onclick={close}></lightning-button>
+                <lightning-button label="Save call" variant="brand" onclick={saveCall} disabled={busy} class="slds-m-left_x-small"></lightning-button>
+            </div>
+        </template>
+
+        <template lwc:if={showEscalate}>
+            <div class="panel">
+                <lightning-textarea label="Why escalate?" value={reason} onchange={onReason}></lightning-textarea>
+                <lightning-button label="Cancel" onclick={close}></lightning-button>
+                <lightning-button label="Escalate" variant="destructive" onclick={saveEscalate} disabled={busy} class="slds-m-left_x-small"></lightning-button>
+            </div>
+        </template>
+
+        <template lwc:if={showResolve}>
+            <div class="panel">
+                <lightning-textarea label="Resolution: what was done for the customer" value={resolution} onchange={onResolution} required></lightning-textarea>
+                <lightning-combobox label="Root cause" options={rootOptions} value={rootCause} onchange={onRoot} required></lightning-combobox>
+                <div class="slds-m-top_x-small">
+                    <lightning-button label="Cancel" onclick={close}></lightning-button>
+                    <lightning-button label="Check before resolving" onclick={runCheck} disabled={busy} class="slds-m-left_x-small"></lightning-button>
+                </div>
+                <template lwc:if={busy}><p class="small muted slds-m-top_x-small">Checking every customer ask against the conversation...</p></template>
+                <template lwc:if={check}>
+                    <div class="check">
+                        <template lwc:if={checkPassed}><p class="ok">Ready to resolve: every check passed.</p></template>
+                        <template lwc:if={hasBlockers}>
+                            <template for:each={check.blockers} for:item="b"><p key={b} class="blocker">{b}</p></template>
+                        </template>
+                        <template lwc:if={checkAsks.length}>
+                            <div class="section-title">Customer asks</div>
+                            <template for:each={checkAsks} for:item="a">
+                                <div key={a.key} class="ask">
+                                    <lightning-icon icon-name={a.icon} size="xx-small" variant={a.variant}></lightning-icon>
+                                    <span>{a.ask}</span>
+                                    <template lwc:if={a.note}><span class="muted small">&nbsp;({a.note})</span></template>
+                                </div>
+                            </template>
+                        </template>
+                        <template lwc:if={hasWarnings}>
+                            <div class="section-title">Before you resolve</div>
+                            <template for:each={check.warnings} for:item="w"><p key={w} class="warning">{w}</p></template>
+                        </template>
+                        <template lwc:if={check.aiNote}><p class="small muted">{check.aiNote}</p></template>
+                        <lightning-button label={resolveLabel} variant="brand" onclick={doResolve} disabled={cannotResolve} class="slds-m-top_x-small"></lightning-button>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

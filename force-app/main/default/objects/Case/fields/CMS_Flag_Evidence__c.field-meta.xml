@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CMS_Flag_Evidence__c</fullName>
+    <label>Flag Evidence</label>
+    <type>LongTextArea</type>
+    <length>32768</length><visibleLines>3</visibleLines><inlineHelpText>For each flag: the AI answer, confidence, the customer quote and the reason (JSON). Shown in the AI Triage panel.</inlineHelpText>
+</CustomField>

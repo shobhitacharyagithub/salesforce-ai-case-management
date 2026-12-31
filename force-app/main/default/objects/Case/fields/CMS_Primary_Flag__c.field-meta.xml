@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CMS_Primary_Flag__c</fullName>
+    <label>Primary Flag</label>
+    <type>Text</type>
+    <formula>IF(CMS_Fraud_Suspected__c, "Fraud", IF(CMS_Bereavement__c, "Bereavement", IF(CMS_Hardship__c, "Hardship", IF(CMS_Vulnerable__c, "Vulnerable", IF(CMS_Complaint__c, "Complaint", IF(CMS_Opt_Out_Request__c, "Opt-Out", "None"))))))</formula><formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs><inlineHelpText>The most serious flag on the case, for reports.</inlineHelpText>
+</CustomField>

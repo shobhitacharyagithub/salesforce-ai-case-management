@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CMS_Hardship__c</fullName>
+    <label>Financial Hardship</label>
+    <type>Checkbox</type>
+    <defaultValue>false</defaultValue><inlineHelpText>The customer says they cannot pay as agreed (job loss, illness, reduced income...).</inlineHelpText>
+</CustomField>

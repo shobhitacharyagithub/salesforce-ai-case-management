@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>CMS_Complaint__c</baseObject>
+    <category>cases</category>
+    <deployed>true</deployed>
+    <description>The complaints register</description>
+    <label>CMS Complaints</label>
+    <sections>
+        <columns><checkedByDefault>false</checkedByDefault><field>Name</field><table>CMS_Complaint__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Status__c</field><table>CMS_Complaint__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Received_On__c</field><table>CMS_Complaint__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Acknowledge_Due__c</field><table>CMS_Complaint__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Acknowledged_On__c</field><table>CMS_Complaint__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Final_Response_Due__c</field><table>CMS_Complaint__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Final_Response_On__c</field><table>CMS_Complaint__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Category__c</field><table>CMS_Complaint__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Outcome__c</field><table>CMS_Complaint__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Redress_Amount__c</field><table>CMS_Complaint__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Root_Cause__c</field><table>CMS_Complaint__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Regulator_Reportable__c</field><table>CMS_Complaint__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Days_Open__c</field><table>CMS_Complaint__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Overdue__c</field><table>CMS_Complaint__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Case__c</field><table>CMS_Complaint__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Contact__c</field><table>CMS_Complaint__c</table></columns>
+        <masterLabel>Complaint</masterLabel>
+    </sections>
+</ReportType>

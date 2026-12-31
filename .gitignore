@@ -1,0 +1,9 @@
+.sf/
+.sfdx/
+.localdevserver/
+node_modules/
+.DS_Store
+.vscode/
+__pycache__/
+# org-specific email-service address
+scripts/cases_address.txt

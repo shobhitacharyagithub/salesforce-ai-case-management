@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Case</baseObject>
+    <category>cases</category>
+    <deployed>true</deployed>
+    <description>Cases with the AI triage, flags and service-level fields</description>
+    <label>CMS Cases</label>
+    <sections>
+        <columns><checkedByDefault>false</checkedByDefault><field>CaseNumber</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Subject</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Status</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Priority</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Origin</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CreatedDate</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>ClosedDate</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>IsClosed</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>IsEscalated</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_Category__c</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_Subcategory__c</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_AI_Priority__c</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_Sentiment__c</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_Escalation_Risk__c</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_Triage_Status__c</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_Primary_Flag__c</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_Complaint__c</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_Hardship__c</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_Bereavement__c</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_Fraud_Suspected__c</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_Opt_Out_Request__c</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_Vulnerable__c</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_SLA_Breached__c</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_First_Response_Due__c</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_First_Responded_On__c</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_Resolution_Due__c</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_Reopen_Count__c</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_Root_Cause__c</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_Closure_Check__c</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_Duplicate_Status__c</field><table>Case</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CMS_AI_Cost_USD__c</field><table>Case</table></columns>
+        <masterLabel>Case</masterLabel>
+    </sections>
+</ReportType>

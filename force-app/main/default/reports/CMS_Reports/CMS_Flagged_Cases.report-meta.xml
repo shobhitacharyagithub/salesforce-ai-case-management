@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns><field>Case$CaseNumber</field></columns>
+    <columns><field>Case$Subject</field></columns>
+    <columns><field>Case$Status</field></columns>
+    <columns><field>Case$CMS_Category__c</field></columns>
+    <columns><field>Case$CMS_Complaint__c</field></columns>
+    <columns><field>Case$CMS_Hardship__c</field></columns>
+    <columns><field>Case$CMS_Bereavement__c</field></columns>
+    <columns><field>Case$CMS_Fraud_Suspected__c</field></columns>
+    <columns><field>Case$CMS_Opt_Out_Request__c</field></columns>
+    <columns><field>Case$CMS_Vulnerable__c</field></columns>
+    <description>Cases with a complaint, hardship, bereavement, fraud, vulnerable or opt-out flag</description>
+    <filter><criteriaItems><column>Case$CMS_Primary_Flag__c</column><columnToColumn>false</columnToColumn><isUnlocked>true</isUnlocked><operator>notEqual</operator><value>None</value></criteriaItems></filter>
+    <format>Summary</format>
+    <groupingsDown><dateGranularity>Day</dateGranularity><field>Case$CMS_Primary_Flag__c</field><sortOrder>Asc</sortOrder></groupingsDown>
+    <name>Flagged Cases</name>
+    <params><name>co</name><value>1</value></params>
+    <reportType>CMS_Cases__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter><dateColumn>Case$CreatedDate</dateColumn><interval>INTERVAL_CUSTOM</interval></timeFrameFilter>
+</Report>

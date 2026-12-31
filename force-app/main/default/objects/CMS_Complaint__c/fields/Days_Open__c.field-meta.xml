@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Days_Open__c</fullName>
+    <label>Days Open</label>
+    <type>Number</type>
+    <formula>IF(ISBLANK(Final_Response_On__c), TODAY() - Received_On__c, Final_Response_On__c - Received_On__c)</formula><formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs><precision>5</precision><scale>0</scale>
+</CustomField>

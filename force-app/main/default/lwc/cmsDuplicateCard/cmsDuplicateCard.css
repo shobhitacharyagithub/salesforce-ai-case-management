@@ -1,0 +1,10 @@
+.match { padding: 0.4rem 0; border-bottom: 1px solid #f3f3f3; }
+.top { display: flex; align-items: center; gap: 0.4rem; }
+.score { font-weight: 700; border-radius: 0.25rem; padding: 0 0.35rem; color: #fff; }
+.score-high { background: #ba0517; }
+.score-mid { background: #dd7a01; }
+.score-low { background: #706e6b; }
+.subject { margin: 0.1rem 0; }
+.muted { color: #706e6b; }
+.small { font-size: 0.8rem; }
+.chip { font-size: 0.65rem; border-radius: 0.2rem; padding: 0 0.35rem; background: #fef4e6; }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Case categories: queue, default priority, SLA hours, and the description the AI reads. The labels must match the Category picklist on Case.</description>
+    <label>CMS Category</label>
+    <pluralLabel>CMS Categories</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

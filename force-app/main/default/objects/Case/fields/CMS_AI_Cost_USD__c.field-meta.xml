@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CMS_AI_Cost_USD__c</fullName>
+    <label>AI Cost (USD)</label>
+    <type>Summary</type>
+    <summarizedField>CMS_AI_Decision__c.Cost_USD__c</summarizedField><summaryForeignKey>CMS_AI_Decision__c.Case__c</summaryForeignKey><summaryOperation>sum</summaryOperation>
+</CustomField>

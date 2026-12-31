@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CMS_Escalation_Risk__c</fullName>
+    <label>Escalation Risk</label>
+    <type>Number</type>
+    <precision>3</precision><scale>0</scale><inlineHelpText>0-100: how likely the customer is to escalate (complain to a regulator, threaten legal action, go to social media). At or above the threshold in CMS Setting the case is escalated.</inlineHelpText>
+</CustomField>

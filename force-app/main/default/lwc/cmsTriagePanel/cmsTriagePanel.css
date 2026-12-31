@@ -1,0 +1,27 @@
+.badges { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 0.5rem; }
+.badge { background: #f3f3f3; border-radius: 1rem; padding: 0.1rem 0.6rem; font-size: 0.75rem; }
+.badge-red { background: #fde2e1; color: #8c1d18; font-weight: 600; }
+.running { position: relative; min-height: 3rem; display: flex; align-items: center; padding-left: 3rem; color: #444; }
+.section-title { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: #706e6b; margin: 0.75rem 0 0.25rem; }
+.row { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.label { color: #706e6b; min-width: 7rem; display: inline-block; }
+.value { font-weight: 600; }
+.item { padding: 0.3rem 0; border-bottom: 1px solid #f3f3f3; }
+.flag { padding: 0.4rem 0.5rem; border-radius: 0.25rem; margin-bottom: 0.3rem; }
+.flag-on { background: #fef4e6; border-left: 3px solid #dd7a01; }
+.quote { font-style: italic; margin: 0.2rem 0 0 1.4rem; }
+.muted { color: #706e6b; }
+.small { font-size: 0.8rem; }
+.pre { white-space: pre-line; }
+.chip { font-size: 0.65rem; border-radius: 0.2rem; padding: 0 0.35rem; background: #eef1f6; }
+.chip-pending { background: #eef1f6; color: #444; }
+.chip-ok { background: #e3f3e7; color: #22683e; }
+.chip-changed { background: #ece1f9; color: #5a1ba9; }
+.change { margin-left: auto; font-size: 0.75rem; cursor: pointer; padding-left: 0.5rem; }
+.edit { background: #f8f8f8; padding: 0.5rem; margin-top: 0.3rem; border-radius: 0.25rem; }
+.risk-track { background: #eee; height: 0.4rem; border-radius: 0.2rem; margin: 0.2rem 0; }
+.risk-bar { height: 0.4rem; border-radius: 0.2rem; }
+.risk-low { background: #2e844a; }
+.risk-mid { background: #dd7a01; }
+.risk-high { background: #ba0517; }
+.asks { list-style: disc; margin-left: 1.2rem; }

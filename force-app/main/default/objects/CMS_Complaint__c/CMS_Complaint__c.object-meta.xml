@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>The complaints register: one record per case flagged as a complaint, with the acknowledgement and final response deadlines.</description>
+    <enableActivities>false</enableActivities>
+    <enableHistory>true</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <label>CMS Complaint</label>
+    <nameField>
+        <displayFormat>CMP-{00000}</displayFormat>
+        <label>CMS Complaint Number</label>
+        <startingNumber>1</startingNumber>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>CMS Complaints</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

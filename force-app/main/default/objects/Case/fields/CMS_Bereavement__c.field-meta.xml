@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CMS_Bereavement__c</fullName>
+    <label>Bereavement</label>
+    <type>Checkbox</type>
+    <defaultValue>false</defaultValue><inlineHelpText>The case is about a customer or co-borrower who died, or the customer mentions a recent death that affects them.</inlineHelpText>
+</CustomField>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Fraud &amp; Identity</label>
+    <protected>false</protected>
+    <values><field>Queue__c</field><value xsi:type="xsd:string">CMS_Fraud</value></values>
+    <values><field>Default_Priority__c</field><value xsi:type="xsd:string">High</value></values>
+    <values><field>First_Response_Hours__c</field><value xsi:type="xsd:double">4</value></values>
+    <values><field>Resolution_Hours__c</field><value xsi:type="xsd:double">72</value></values>
+    <values><field>Description__c</field><value xsi:type="xsd:string">Payments or a loan the customer did not make or open, identity theft, account takeover, suspicious contact pretending to be us, scams.</value></values>
+    <values><field>Sort_Order__c</field><value xsi:type="xsd:double">80</value></values>
+</CustomMetadata>

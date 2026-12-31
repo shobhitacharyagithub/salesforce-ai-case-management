@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Category__c</fullName>
+    <label>Category</label>
+    <type>Picklist</type>
+    <valueSet><restricted>true</restricted><valueSetDefinition><sorted>false</sorted><value><fullName>Payments &amp; Autopay</fullName><default>false</default><label>Payments &amp; Autopay</label></value><value><fullName>Payoff &amp; Lien Release</fullName><default>false</default><label>Payoff &amp; Lien Release</label></value><value><fullName>Statements &amp; Fees</fullName><default>false</default><label>Statements &amp; Fees</label></value><value><fullName>Escrow &amp; Insurance</fullName><default>false</default><label>Escrow &amp; Insurance</label></value><value><fullName>Credit Reporting Dispute</fullName><default>false</default><label>Credit Reporting Dispute</label></value><value><fullName>Hardship &amp; Deferral</fullName><default>false</default><label>Hardship &amp; Deferral</label></value><value><fullName>Collections</fullName><default>false</default><label>Collections</label></value><value><fullName>Fraud &amp; Identity</fullName><default>false</default><label>Fraud &amp; Identity</label></value><value><fullName>Account Access</fullName><default>false</default><label>Account Access</label></value><value><fullName>General Complaint</fullName><default>false</default><label>General Complaint</label></value><value><fullName>Other</fullName><default>false</default><label>Other</label></value></valueSetDefinition></valueSet>
+</CustomField>

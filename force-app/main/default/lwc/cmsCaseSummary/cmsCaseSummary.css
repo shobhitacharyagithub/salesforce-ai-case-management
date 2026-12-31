@@ -1,0 +1,3 @@
+:host { position: relative; display: block; }
+.text { white-space: pre-line; }
+.meta { color: #706e6b; font-size: 0.75rem; margin-top: 0.3rem; }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Account Access</label>
+    <protected>false</protected>
+    <values><field>Queue__c</field><value xsi:type="xsd:string">CMS_General</value></values>
+    <values><field>Default_Priority__c</field><value xsi:type="xsd:string">Medium</value></values>
+    <values><field>First_Response_Hours__c</field><value xsi:type="xsd:double">24</value></values>
+    <values><field>Resolution_Hours__c</field><value xsi:type="xsd:double">48</value></values>
+    <values><field>Description__c</field><value xsi:type="xsd:string">Online banking or app login, password reset, locked account, updating contact details, paperless settings.</value></values>
+    <values><field>Sort_Order__c</field><value xsi:type="xsd:double">90</value></values>
+</CustomMetadata>

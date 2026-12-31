@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns><field>Case.CMS_AI_Decisions__r$Name</field></columns>
+    <columns><field>Case$CaseNumber</field></columns>
+    <columns><field>Case.CMS_AI_Decisions__r$AI_Value__c</field></columns>
+    <columns><field>Case.CMS_AI_Decisions__r$Agent_Action__c</field></columns>
+    <columns><field>Case.CMS_AI_Decisions__r$Final_Value__c</field></columns>
+    <columns><field>Case.CMS_AI_Decisions__r$Override_Reason__c</field></columns>
+    <columns><aggregateTypes>Sum</aggregateTypes><field>Case.CMS_AI_Decisions__r$Reviewed__c</field></columns>
+    <columns><aggregateTypes>Sum</aggregateTypes><field>Case.CMS_AI_Decisions__r$Overridden__c</field></columns>
+    <description>Reviewed = the agent accepted or changed the AI value; Overridden = changed. Accuracy = 1 - Overridden / Reviewed.</description>
+    <filter><criteriaItems><column>Case.CMS_AI_Decisions__r$Agent_Action__c</column><columnToColumn>false</columnToColumn><isUnlocked>true</isUnlocked><operator>notEqual</operator><value>Replaced</value></criteriaItems></filter>
+    <format>Summary</format>
+    <groupingsDown><dateGranularity>Day</dateGranularity><field>Case.CMS_AI_Decisions__r$Job__c</field><sortOrder>Asc</sortOrder></groupingsDown>
+    <groupingsDown><dateGranularity>Day</dateGranularity><field>Case.CMS_AI_Decisions__r$Item__c</field><sortOrder>Asc</sortOrder></groupingsDown>
+    <name>AI Accuracy by Item</name>
+    <params><name>co</name><value>1</value></params>
+    <reportType>CMS_Cases_AI__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter><dateColumn>Case.CMS_AI_Decisions__r$Run_On__c</dateColumn><interval>INTERVAL_CUSTOM</interval></timeFrameFilter>
+</Report>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CMS_Customer_Asks__c</fullName>
+    <label>Customer Asks</label>
+    <type>LongTextArea</type>
+    <length>32768</length><visibleLines>4</visibleLines><inlineHelpText>What the customer asked for, one per line (AI). The closure check makes sure each one was answered.</inlineHelpText>
+</CustomField>

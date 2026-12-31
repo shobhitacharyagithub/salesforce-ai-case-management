@@ -1,0 +1,27 @@
+<template>
+    <lightning-card title="Reply assistant" icon-name="utility:email">
+        <div class="slds-p-horizontal_small body">
+            <template lwc:if={busy}>
+                <div class="busy"><lightning-spinner size="small" alternative-text={busyText}></lightning-spinner><span>{busyText}</span></div>
+            </template>
+            <lightning-textarea label="What should the reply say? (optional)" value={hint} onchange={onHint}
+                placeholder="e.g. We refunded the $25 late fee; it shows on the next statement."></lightning-textarea>
+            <lightning-button label={draftLabel} variant="brand" onclick={onDraft} disabled={busy} class="slds-m-top_x-small"></lightning-button>
+            <template lwc:if={hasDraft}>
+                <div class="slds-m-top_small">
+                    <p class="small"><b>To:</b> {draft.toAddress}</p>
+                    <p class="small"><b>Subject:</b> {draft.subject}</p>
+                    <template lwc:if={draft.note}><p class="small warn">{draft.note}</p></template>
+                    <lightning-textarea label="Reply (edit before sending)" value={text} onchange={onText} class="reply"></lightning-textarea>
+                    <p class="small muted">{sourceText}</p>
+                    <div class="slds-m-top_x-small">
+                        <lightning-button label="Copy" onclick={onCopy}></lightning-button>
+                        <lightning-button label="Send email" variant="brand" onclick={onSend} disabled={cannotSend} class="slds-m-left_x-small"></lightning-button>
+                    </div>
+                    <template lwc:if={draft.toAddress}></template>
+                    <template lwc:else><p class="small warn">The case has no customer email address, so the reply can only be copied.</p></template>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

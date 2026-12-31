@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CMS_SLA_Breached__c</fullName>
+    <label>SLA Breached</label>
+    <type>Checkbox</type>
+    <formula>AND(NOT(IsClosed), NOT(ISPICKVAL(Status, "Resolved")), OR(AND(ISBLANK(CMS_First_Responded_On__c), NOT(ISBLANK(CMS_First_Response_Due__c)), NOW() &gt; CMS_First_Response_Due__c), AND(NOT(ISBLANK(CMS_Resolution_Due__c)), NOW() &gt; CMS_Resolution_Due__c)))</formula><formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs><inlineHelpText>First response or resolution is late.</inlineHelpText>
+</CustomField>

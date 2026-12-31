@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Escrow &amp; Insurance</label>
+    <protected>false</protected>
+    <values><field>Queue__c</field><value xsi:type="xsd:string">CMS_General</value></values>
+    <values><field>Default_Priority__c</field><value xsi:type="xsd:string">Medium</value></values>
+    <values><field>First_Response_Hours__c</field><value xsi:type="xsd:double">48</value></values>
+    <values><field>Resolution_Hours__c</field><value xsi:type="xsd:double">168</value></values>
+    <values><field>Description__c</field><value xsi:type="xsd:string">Escrow analysis, tax or insurance payments from escrow, force-placed or lender-placed insurance, proof of insurance, GAP or warranty refunds.</value></values>
+    <values><field>Sort_Order__c</field><value xsi:type="xsd:double">40</value></values>
+</CustomMetadata>

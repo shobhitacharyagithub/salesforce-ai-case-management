@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CMS_Reply_Hint__c</fullName>
+    <label>Reply Hint</label>
+    <type>LongTextArea</type>
+    <length>32768</length><visibleLines>2</visibleLines><inlineHelpText>What the agent wants the suggested reply to say (used by the reply prompt).</inlineHelpText>
+</CustomField>

@@ -1,0 +1,18 @@
+<template>
+    <lightning-card title="Case summary" icon-name="utility:summary">
+        <div slot="actions">
+            <lightning-button label={buttonLabel} onclick={onRefresh} disabled={busy}></lightning-button>
+        </div>
+        <div class="slds-p-horizontal_small">
+            <template lwc:if={busy}><lightning-spinner size="small" alternative-text="Writing the summary"></lightning-spinner></template>
+            <template lwc:if={summary}>
+                <p class="text">{summary}</p>
+                <p class="meta">{meta}</p>
+            </template>
+            <template lwc:else>
+                <p class="meta">No summary yet. Click Summarize to have the AI write one from the conversation.</p>
+            </template>
+            <template lwc:if={note}><p class="meta">{note}</p></template>
+        </div>
+    </lightning-card>
+</template>

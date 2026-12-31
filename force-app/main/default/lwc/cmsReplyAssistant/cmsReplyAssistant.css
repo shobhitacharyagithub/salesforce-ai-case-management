@@ -1,0 +1,6 @@
+.body { position: relative; }
+.busy { display: flex; align-items: center; gap: 0.5rem; position: relative; min-height: 2.5rem; padding-left: 3rem; }
+.reply textarea { min-height: 14rem; }
+.small { font-size: 0.8rem; }
+.muted { color: #706e6b; }
+.warn { color: #8c4b02; }

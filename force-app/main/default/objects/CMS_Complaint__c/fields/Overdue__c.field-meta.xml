@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Overdue__c</fullName>
+    <label>Overdue</label>
+    <type>Checkbox</type>
+    <formula>OR(AND(ISBLANK(Acknowledged_On__c), TODAY() &gt; Acknowledge_Due__c), AND(ISBLANK(Final_Response_On__c), TODAY() &gt; Final_Response_Due__c))</formula><formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+</CustomField>
