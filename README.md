@@ -58,6 +58,14 @@ Before deploying:
   queue, email-service and dashboard files.
 - Create a `Claude` Named Credential with your API key.
 
+## How this was built
+
+I designed the architecture, data model, guardrails and evaluation, and built it with
+Claude Code as my pair programmer. Key design decisions:
+- Every AI value carries the customer's own quote, and the agent accepts, overrides (with a reason) or replaces it, so accuracy is measured per item.
+- Routing and priority come from rules, not the model: the AI classifies, the rules decide where the case goes.
+- Compliance side effects (complaint deadlines, SMS opt-outs) are backed by a keyword check in case the model misses them.
+
 ## License
 
 MIT. All test cases and customers are fictional.
